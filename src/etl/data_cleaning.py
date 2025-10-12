@@ -19,7 +19,19 @@ games = pd.read_csv(RAW_PATH)
 # -------------------------------
 # Release Date
 # -------------------------------
-games['Release Date'] = pd.to_datetime(games['Release Date'], errors='coerce')
+games['Release Date'] = pd.to_datetime(games['Release Date'], format='%b %d, %Y', errors='coerce')
+
+# -------------------------------
+# Missing Values
+# -------------------------------
+# Fill missing with empty list
+if 'Team' in games.columns:
+    games['Team'] = games['Team'].apply(lambda x: [] if pd.isna(x) else x)
+
+# Fill missing with empty string
+if 'Summary' in games.columns:
+    games['Summary'] = games['Summary'].apply(lambda x: "" if pd.isna(x) else x)
+
 
 # -------------------------------
 # Numeric columns
@@ -40,20 +52,17 @@ for col in numeric_cols:
 def parse_list_column(col):
     parsed = []
     for val in col:
-        if pd.isna(val):
+        # Check for missing or empty values safely
+        if val is None or (isinstance(val, float) and np.isnan(val)) or (isinstance(val, (list, np.ndarray)) and len(val) == 0):
             parsed.append([])
         else:
             try:
+                # If it's a string representation of a list
                 parsed.append(literal_eval(val))
             except:
-                parsed.append([v.strip() for v in val.split(',')])
+                # Otherwise split by comma
+                parsed.append([v.strip() for v in str(val).split(',')])
     return parsed
-
-if 'Team' in games.columns:
-    games['Team'] = parse_list_column(games['Team'])
-if 'Genres' in games.columns:
-    games['Genres'] = parse_list_column(games['Genres'])
-
 
 # -------------------------------
 # Text cleaning
@@ -123,6 +132,19 @@ vgsales = pd.read_csv(RAW_PATH)
 # Year as numeric
 # -------------------------------
 vgsales['Year'] = pd.to_numeric(vgsales['Year'], errors='coerce')
+
+# -------------------------------
+# Missing Values
+# -------------------------------
+
+# Fill missing with median
+if 'Year' in vgsales.columns:
+    median_year = vgsales['Year'].median()
+    vgsales['Year'] = vgsales['Year'].fillna(median_year)
+
+# Fill missing with 'Unknown'
+if 'Publisher' in vgsales.columns:
+    vgsales['Publisher'] = vgsales['Publisher'].fillna('Unknown')
 
 # -------------------------------
 # Sales columns
