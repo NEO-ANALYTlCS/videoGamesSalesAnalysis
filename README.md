@@ -128,7 +128,7 @@ This analysis demonstrates the strong correlation between **user engagement, rat
 
 ## Author
 
-**Nirmaldas Patel**
+**Nirmaldas Patel:**
 Data Analyst / Video Games Research
 
 
