@@ -19,7 +19,10 @@ games = pd.read_csv(RAW_PATH)
 # -------------------------------
 # Release Date
 # -------------------------------
-games['Release Date'] = pd.to_datetime(games['Release Date'], format='%b %d, %Y', errors='coerce')
+games['Release Date'] = pd.to_datetime(games['Release Date'], format='%d-%b-%y', errors='coerce')
+games['Release Date'] = games['Release Date'].fillna('Unknown')
+
+
 
 # -------------------------------
 # Missing Values
@@ -30,7 +33,9 @@ if 'Team' in games.columns:
 
 # Fill missing with empty string
 if 'Summary' in games.columns:
-    games['Summary'] = games['Summary'].apply(lambda x: "" if pd.isna(x) else x)
+    games['Summary'] = games['Summary'].apply(lambda x: str(x).strip('"') if pd.notna(x) else "No summary available.")
+
+
 
 
 # -------------------------------
