@@ -117,12 +117,12 @@ This analysis demonstrates the strong correlation between **user engagement, rat
 
 ## Project Files
 
-* [text](data/raw/games.csv) – Game metadata
-* [text](data/raw/vgsales.csv) – Sales data
-* [text](insights/insights.md) – Preliminary analysis and observations (REFER TO THIS FILE FOR MORE DETAILED INSIGHTS REPORT)
-* [text](powerbi/vg_dashboard.pbix) – Interactive dashboard
-* [text](powerbi/vg_dashboard.pdf) - Dashboard preview
-* [text](src/sql/analysis.sql) – SQL scripts for data preparation and view creation
+* [games.csv](data/raw/games.csv) – Game metadata
+* [vgsales.csv](data/raw/vgsales.csv) – Sales data
+* [insights.md](insights/insights.md) – Preliminary analysis and observations (REFER TO THIS FILE FOR MORE DETAILED INSIGHTS REPORT)
+* [vg_dashboard.pbix](powerbi/vg_dashboard.pbix) – Interactive dashboard
+* [vg_dashboard.pdf](powerbi/vg_dashboard.pdf) - Dashboard preview
+* [analysis.sql](src/sql/analysis.sql) – SQL scripts for data preparation and view creation
 
 ---
 
